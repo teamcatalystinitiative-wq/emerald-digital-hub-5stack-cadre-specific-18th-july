@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emerald Digital Hub CBT Simulation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Premium CBT Experience</p>
+        <h1 id="project-title">Emerald Digital Hub CBT Simulation</h1>
+        <p class="creator-line">Created by <strong id="creator-name"></strong> · <a id="creator-email-link"></a></p>
+      </div>
+      <div class="global-badges">
+        <span class="pill" id="global-status-pill">Status: Ready</span>
+              </div>
+    </header>
+
+    <main class="screen-stack">
+      <section class="screen active" id="login-screen">
+        <div class="panel auth-panel">
+          <div class="panel-head">
+            <h2>Access Portal</h2>
+            <p>Use the dropdown menus to select your course and grade level, then enter your password.</p>
+          </div>
+          <form id="login-form" class="form-grid">
+            <label class="field">
+              <span>Candidate Full Name</span>
+              <input id="candidate-name" name="candidate-name" type="text" autocomplete="name" placeholder="Enter full name" />
+            </label>
+            <label class="field">
+              <span>Select Course</span>
+              <div class="select-wrap">
+                <select id="course-select" name="course-select" aria-label="Select Course">
+                  <option value="" selected disabled>Choose a course</option>
+                </select>
+              </div>
+            </label>
+            <label class="field">
+              <span>Select Grade Level</span>
+              <div class="select-wrap">
+                <select id="grade-level-select" name="grade-level-select" aria-label="Select Grade Level">
+                  <option value="" selected disabled>Choose a grade level</option>
+                </select>
+              </div>
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input id="password-input" name="password-input" type="password" placeholder="Enter subscriber or admin password" />
+            </label>
+            <div class="info-card full-width">
+              <div class="info-row">
+                <span class="info-label">Access Status</span>
+                <span id="access-window-text">Enter your password and proceed to the instruction page.</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Contributor</span>
+                <span id="selected-course-contributor">Select a course to view contributor.</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Rules</span>
+                <span>50 questions · 25 minutes · auto-submit at 00:00 · retakes allowed within access window.</span>
+              </div>
+            </div>
+            <p class="message full-width" id="login-message" hidden></p>
+            <div class="actions full-width">
+              <button class="btn btn-primary" type="submit">Continue</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="screen" id="instructions-screen">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Before You Start</h2>
+            <p>Please read the instructions carefully. Your timer begins only after you click <strong>Start Exam</strong>.</p>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-card"><span>Candidate</span><strong id="summary-candidate"></strong></div>
+            <div class="summary-card"><span>Course</span><strong id="summary-course"></strong></div>
+            <div class="summary-card"><span>Grade Level</span><strong id="summary-grade-level"></strong></div>
+            <div class="summary-card"><span>Contributor</span><strong id="summary-contributor"></strong></div>
+            <div class="summary-card"><span>Questions</span><strong id="summary-question-count"></strong></div>
+            <div class="summary-card"><span>Duration</span><strong id="summary-duration"></strong></div>
+          </div>
+          <div class="notice-card instruction-card">
+            <h3>Examination Instructions</h3>
+            <ol class="instruction-list">
+              <li>Enter your full name correctly. Ensure the name is written exactly as you want it to appear on your result.</li>
+              <li>Select the correct course and grade level before starting. Proceed carefully with the selected examination.</li>
+              <li>This examination contains <strong>50 questions</strong>.</li>
+              <li>The total time allowed is <strong>25 minutes</strong>. Manage your time wisely.</li>
+              <li>Read each question carefully before selecting your answer.</li>
+              <li>Each question has multiple-choice options. Select the <strong>one best answer</strong>.</li>
+              <li>Use the <strong>Next</strong> and <strong>Previous</strong> buttons to move through the questions.</li>
+              <li>You can also use the <strong>question palette</strong> to jump directly to any question number.</li>
+              <li>You may change your answer at any time before final submission.</li>
+              <li>Click the <strong>Submit</strong> button only when you are sure you are done.</li>
+              <li>Once the timer reaches <strong>00:00</strong>, the test will be submitted automatically.</li>
+              <li>Work in a quiet environment and avoid refreshing or closing the browser unnecessarily while the examination is in progress.</li>
+              <li>Ensure your device is properly charged and your browser session is stable before you begin.</li>
+              <li>After submission, your result, correct answers, and explanations will be available for review.</li>
+              <li>By clicking <strong>Start Exam</strong>, you confirm that you are ready to begin and understand the instructions above.</li>
+            </ol>
+          </div>
+          <div class="actions">
+            <button class="btn btn-ghost" id="back-to-login-btn" type="button">Back</button>
+            <button class="btn btn-primary" id="start-exam-btn" type="button">Start Exam</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="exam-screen">
+        <div class="exam-layout">
+          <aside class="palette-panel">
+            <div class="palette-head">
+              <div>
+                <p class="eyebrow">Question Palette</p>
+                <h3>Navigate 1–50</h3>
+              </div>
+              <span class="pill subtle" id="palette-progress"></span>
+            </div>
+            <div class="palette-grid" id="palette-grid"></div>
+          </aside>
+
+          <div class="exam-main">
+            <div class="exam-header-card">
+              <div class="exam-header-copy">
+                <h2 id="exam-course"></h2>
+                <p class="exam-meta-line"><span id="exam-grade-level"></span> · <span id="exam-candidate"></span></p>
+                <p class="exam-contributor-line">Contributor: <span id="exam-contributor"></span></p>
+                <p class="exam-creator-line">Creator: <span id="exam-creator-name">Jacinta Njideka Ewuzie</span></p>
+              </div>
+              <div class="exam-header-actions">
+                <div class="timer-box" id="timer-box">25:00</div>
+                <button class="btn btn-danger" id="manual-submit-btn" type="button">Submit</button>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-meta">
+                <span class="pill subtle" id="question-counter"></span>
+                <span class="pill" id="question-status"></span>
+              </div>
+              <h3 id="question-text"></h3>
+              <form id="options-form" class="options-list"></form>
+              <div class="nav-actions">
+                <button class="btn btn-secondary" id="prev-btn" type="button">Previous</button>
+                <button class="btn btn-warning" id="flag-btn" type="button">Flag</button>
+                <button class="btn btn-primary" id="next-btn" type="button">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="result-screen">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Result Summary</h2>
+            <p>Your score, timing, and review tools are below.</p>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-card"><span>Candidate</span><strong id="result-candidate"></strong></div>
+            <div class="summary-card"><span>Course</span><strong id="result-course"></strong></div>
+            <div class="summary-card"><span>Grade Level</span><strong id="result-grade-level"></strong></div>
+            <div class="summary-card"><span>Contributor</span><strong id="result-contributor"></strong></div>
+            <div class="summary-card"><span>Score</span><strong id="result-score"></strong></div>
+            <div class="summary-card"><span>Percentage</span><strong id="result-percentage"></strong></div>
+            <div class="summary-card"><span>Correct</span><strong id="result-correct"></strong></div>
+            <div class="summary-card"><span>Wrong</span><strong id="result-wrong"></strong></div>
+            <div class="summary-card"><span>Time Used</span><strong id="result-time-used"></strong></div>
+            <div class="summary-card"><span>Mode</span><strong id="result-mode"></strong></div>
+          </div>
+          <p class="retake-message" id="result-retake-message"></p>
+          <div class="actions">
+            <button class="btn btn-ghost" id="review-toggle-btn" type="button">Review Answers</button>
+            <button class="btn btn-ghost" id="retake-btn" type="button">Retake</button>
+            <button class="btn btn-primary" id="result-home-btn" type="button">Home</button>
+          </div>
+          <div id="review-panel" class="review-panel" hidden></div>
+        </div>
+      </section>
+
+      <section class="screen" id="status-screen">
+        <div class="panel narrow">
+          <div class="panel-head">
+            <h2 id="status-title">Status</h2>
+            <p id="status-subtitle">Please review the message below.</p>
+          </div>
+          <p id="status-message" class="status-message"></p>
+          <div class="actions">
+            <button class="btn btn-primary" id="status-home-btn" type="button">Back Home</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="question-bank.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
